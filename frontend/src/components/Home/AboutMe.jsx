@@ -11,7 +11,7 @@ const AboutMe = () => {
   ];
 
   return (
-    <section id="about" className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section id="about" className="py-20 px-6 md:px-12 lg:px-24 bg-white dark:bg-[#0f0e0c]">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -22,11 +22,11 @@ const AboutMe = () => {
             About Me
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 dark:text-[#f3efe9]">
             Frontend Developer & UI/UX Designer
           </h2>
 
-          <div className="space-y-5 text-gray-600 text-lg leading-relaxed">
+          <div className="space-y-5 text-gray-600 text-lg leading-relaxed dark:text-[#b8afa4]">
             <p>
               I'm a Computer Engineering student passionate about creating
               modern, responsive, and user-friendly web applications.
@@ -48,7 +48,7 @@ const AboutMe = () => {
             {skills.map((skill, index) => (
               <span
                 key={index}
-                className="px-4 py-2 rounded-full border border-gray-300 text-gray-700 text-sm hover:border-amber-500 hover:text-amber-500 transition"
+                className="px-4 py-2 rounded-full border border-gray-300 text-gray-700 text-sm hover:border-amber-500 hover:text-amber-500 transition dark:border-white/15 dark:text-[#b8afa4]"
               >
                 {skill}
               </span>
@@ -62,7 +62,7 @@ const AboutMe = () => {
                 .getElementById("projects")
                 .scrollIntoView({ behavior: "smooth" })
             }
-            className="mt-10 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-amber-500 transition"
+            className="mt-10 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-amber-500 transition dark:bg-[#f3efe9] dark:text-[#1a1714]"
           >
             View My Projects
           </button>

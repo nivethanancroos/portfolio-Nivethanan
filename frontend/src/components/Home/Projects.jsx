@@ -20,7 +20,7 @@ const Projects = () => {
       desc: (
         <>
           A full-stack web-based Inventory Management System developed for the{" "}
-          <strong className="text-[#585858]">University of Jaffna</strong>,
+          <strong className="text-[#585858] dark:text-[#d6cfc6]">University of Jaffna</strong>,
           supporting role-based access, item tracking, issue/return management,
           and reporting across multiple locations.
         </>
@@ -46,7 +46,7 @@ const Projects = () => {
       desc: (
         <>
           Developed a full-stack showcase web application for{" "}
-          <strong className="text-[#585858]">Lookup</strong> using React,
+          <strong className="text-[#585858] dark:text-[#d6cfc6]">Lookup</strong> using React,
           Tailwind CSS, Node.js, Express, and MongoDB, with backend-driven
           gallery management.
         </>
@@ -107,14 +107,14 @@ const Projects = () => {
       desc: (
         <>
           Designed an intuitive and user-friendly interface for the{" "}
-          <strong className="text-[#585858]">
+          <strong className="text-[#585858] dark:text-[#d6cfc6]">
             Inventory Management System
           </strong>
           , focusing on improving usability, workflow efficiency, and visual
           clarity. Created wireframes, prototypes, and high-fidelity designs
-          using <strong className="text-[#585858]">Visily</strong> and enhanced
+          using <strong className="text-[#585858] dark:text-[#d6cfc6]">Visily</strong> and enhanced
           visuals with{" "}
-          <strong className="text-[#585858]">Adobe Photoshop</strong>.
+          <strong className="text-[#585858] dark:text-[#d6cfc6]">Adobe Photoshop</strong>.
         </>
       ),
       tech: ["Visily", "Adobe Photoshop", "Adobe Illustrator"],
@@ -151,7 +151,7 @@ const Projects = () => {
       desc: (
         <>
           Designed a modern and user-centered interface for{" "}
-          <strong className="text-[#585858]">Graz Art Gallery</strong>, focusing
+          <strong className="text-[#585858] dark:text-[#d6cfc6]">Graz Art Gallery</strong>, focusing
           on seamless product discovery, personalized gifting experience, and
           smooth navigation. Created wireframes and high-fidelity designs to
           enhance user engagement and visual appeal.
@@ -205,16 +205,16 @@ const Projects = () => {
     filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-10 px-6 bg-[#fcfaf8]">
+    <section id="projects" className="py-10 px-6 bg-[#fcfaf8] dark:bg-[#151310]">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="flex flex-col items-center mb-12">
           <div className="text-center max-w-3xl mx-auto mb-4 px-4">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#2f2a26] leading-tight tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#2f2a26] leading-tight tracking-tight dark:text-[#f3efe9]">
               Project <span className="text-[#d4a017]">Highlights</span>
             </h2>
 
-            <p className="mt-5 text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
+            <p className="mt-5 text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto dark:text-[#b8afa4]">
               A curated showcase of my work — blending design, engineering, and
               problem-solving to build meaningful digital experiences.
             </p>
@@ -226,7 +226,7 @@ const Projects = () => {
 
           {/* Categorization Toggle Button Group */}
           <div className="w-full flex justify-center">
-            <div className="flex gap-1.5 p-1 bg-gray-100 rounded-full w-full max-w-fit overflow-x-auto no-scrollbar sm:gap-2">
+            <div className="flex gap-1.5 p-1 bg-gray-100 rounded-full w-full max-w-fit overflow-x-auto no-scrollbar sm:gap-2 dark:bg-[#26221e]">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -234,7 +234,7 @@ const Projects = () => {
                   className={`whitespace-nowrap px-4 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm font-medium rounded-full transition-all duration-300 ${
                     filter === cat
                       ? "bg-[#d4a017] text-white shadow-sm"
-                      : "text-gray-600 hover:text-[#2f2a26] hover:bg-white"
+                      : "text-gray-600 hover:text-[#2f2a26] hover:bg-white dark:text-[#b8afa4] dark:hover:text-[#f3efe9] dark:hover:bg-[#1c1a17]"
                   }`}
                 >
                   {cat}
@@ -254,7 +254,7 @@ const Projects = () => {
               <div className="transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
                 <ProjectCard
                   {...project}
-                  className="h-full border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-sm"
+                  className="h-full border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-sm dark:border-white/10 dark:bg-[#1c1a17]"
                 />
               </div>
             </div>
@@ -263,7 +263,7 @@ const Projects = () => {
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="text-center py-20 text-[#2f2a26]/50 italic">
+          <div className="text-center py-20 text-[#2f2a26]/50 italic dark:text-[#f3efe9]/50">
             No projects found in this category.
           </div>
         )}

@@ -122,16 +122,18 @@ const MarqueeRow = ({ items, reverse = false }) => {
         {[...items, ...items].map((item, index) => (
           <div
             key={index}
-            className="flex items-center gap-3 px-5 py-2 bg-white/80 backdrop-blur-md 
-            border border-[#2f2a26]/10 rounded-full shadow-sm 
-            hover:shadow-md hover:scale-105 transition-all duration-300"
+            className="flex items-center gap-3 px-5 py-2 bg-white/80 backdrop-blur-md
+            border border-[#2f2a26]/10 rounded-full shadow-sm
+            hover:shadow-md hover:scale-105 transition-all duration-300
+            dark:bg-[#1c1a17]/80 dark:border-white/10"
           >
+            {/* Light circle in dark mode keeps black logos (GitHub, Next.js, Express) visible */}
             <img
               src={item.image}
               alt={item.name}
-              className="w-5 h-5 object-contain"
+              className="w-5 h-5 object-contain dark:w-6 dark:h-6 dark:p-0.5 dark:bg-white dark:rounded-full"
             />
-            <span className="text-sm text-[#2f2a26] font-medium whitespace-nowrap">
+            <span className="text-sm text-[#2f2a26] font-medium whitespace-nowrap dark:text-[#f3efe9]">
               {item.name}
             </span>
           </div>
@@ -143,15 +145,15 @@ const MarqueeRow = ({ items, reverse = false }) => {
 
 const TechTools = () => {
   return (
-    <section className="py-16 bg-[#f8f5f0] overflow-hidden">
+    <section className="py-16 bg-[#f8f5f0] overflow-hidden dark:bg-[#151310]">
       <div className="max-w-6xl mx-auto px-6 text-center">
         {/* Title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-[#2f2a26]">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2f2a26] dark:text-[#f3efe9]">
           Tech & Tools
         </h2>
         <span className="block h-1 w-16 bg-[#d4a017] mx-auto mt-3 rounded-full"></span>
 
-        <p className="text-[#2f2a26]/60 mt-4 text-sm max-w-xl mx-auto">
+        <p className="text-[#2f2a26]/60 mt-4 text-sm max-w-xl mx-auto dark:text-[#f3efe9]/60">
           Technologies and tools I use to build modern applications.
         </p>
 

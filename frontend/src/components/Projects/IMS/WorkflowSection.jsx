@@ -5,15 +5,15 @@ import IMSGroup2 from "../../../assets/Images/IMS/IMSGroup2.jpg";
 
 const WorkflowSection = () => {
   return (
-    <section className="bg-slate-50 py-10 px-6 md:px-12 lg:px-24">
+    <section className="bg-slate-50 py-10 px-6 md:px-12 lg:px-24 dark:bg-[#151310]">
       <div className="max-w-6xl mx-auto">
         {/* TITLE */}
-        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 mb-6 text-center">
+        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 mb-6 text-center dark:text-[#f3efe9]">
           Team Collaboration & Workflow
         </h2>
 
         {/* DESCRIPTION */}
-        <p className="text-slate-600 text-sm text-center max-w-3xl mx-auto mb-14">
+        <p className="text-slate-600 text-sm text-center max-w-3xl mx-auto mb-14 dark:text-[#b8afa4]">
           Our development process began with collaborative group discussions to
           understand system requirements, define workflows, and plan
           implementation strategies. This approach ensured efficient teamwork,

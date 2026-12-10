@@ -3,15 +3,15 @@ import { ExternalLink } from "lucide-react";
 
 const IMSContent = () => {
   return (
-    <section className="bg-white py-14 px-4 sm:px-6 md:px-12 lg:px-24">
+    <section className="bg-white py-14 px-4 sm:px-6 md:px-12 lg:px-24 dark:bg-[#0f0e0c]">
       <div className="max-w-5xl mx-auto">
         {/* TITLE */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-5 sm:mb-6">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-5 sm:mb-6 dark:text-[#f3efe9]">
           Inventory Management System
         </h2>
 
         {/* DESCRIPTION */}
-        <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10">
+        <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 dark:text-[#b8afa4]">
           A full-stack inventory management solution designed to streamline item
           tracking, enforce secure role-based access, and provide real-time
           reporting across multiple locations. Built with a scalable
@@ -23,7 +23,7 @@ const IMSContent = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-10 sm:mb-12">
           {/* Frontend */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base">
+            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base dark:text-[#f3efe9]">
               Frontend
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -39,7 +39,7 @@ const IMSContent = () => {
 
           {/* Backend */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base">
+            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base dark:text-[#f3efe9]">
               Backend
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -53,7 +53,7 @@ const IMSContent = () => {
 
           {/* Database */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base">
+            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base dark:text-[#f3efe9]">
               Database
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -67,7 +67,7 @@ const IMSContent = () => {
 
           {/* Security */}
           <div>
-            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base">
+            <h3 className="font-semibold text-slate-900 mb-2 sm:mb-3 text-sm sm:text-base dark:text-[#f3efe9]">
               Security
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -94,9 +94,9 @@ const IMSContent = () => {
           ].map((feature, i) => (
             <div
               key={i}
-              className="p-4 sm:p-5 border border-slate-200 rounded-xl bg-slate-50 hover:shadow-md transition"
+              className="p-4 sm:p-5 border border-slate-200 rounded-xl bg-slate-50 hover:shadow-md transition dark:border-white/10 dark:bg-[#151310]"
             >
-              <p className="text-slate-700 text-sm sm:text-base">{feature}</p>
+              <p className="text-slate-700 text-sm sm:text-base dark:text-[#b8afa4]">{feature}</p>
             </div>
           ))}
         </div>
@@ -107,7 +107,7 @@ const IMSContent = () => {
             href="https://inventrax.sytes.net/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-amber-500 transition w-full sm:w-auto"
+            className="flex items-center justify-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-amber-500 transition w-full sm:w-auto dark:bg-[#f3efe9] dark:text-[#1a1714]"
           >
             Live Demo <ExternalLink size={18} />
           </a>
@@ -116,7 +116,7 @@ const IMSContent = () => {
             href="https://github.com/karenthiran/Inventory-Management-System.git"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 border border-slate-300 px-5 py-3 rounded-xl font-semibold hover:border-amber-500 hover:text-amber-600 transition w-full sm:w-auto"
+            className="flex items-center justify-center gap-2 border border-slate-300 px-5 py-3 rounded-xl font-semibold hover:border-amber-500 hover:text-amber-600 transition w-full sm:w-auto dark:border-white/20"
           >
             GitHub <ExternalLink size={18} />
           </a>

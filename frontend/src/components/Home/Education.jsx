@@ -57,7 +57,7 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="bg-[#f9fafb] py-10 md:py-20 px-4 sm:px-6 md:px-12 lg:px-20"
+      className="bg-[#f9fafb] py-10 md:py-20 px-4 sm:px-6 md:px-12 lg:px-20 dark:bg-[#151310]"
     >
       <div className="max-w-7xl mx-auto">
         {/* HEADER */}
@@ -66,10 +66,10 @@ const Education = () => {
             Academic Background
           </h2>
           <div className="flex items-center gap-4">
-            <h3 className="text-2xl md:text-4xl font-extrabold text-[#1a1a1a]">
+            <h3 className="text-2xl md:text-4xl font-extrabold text-[#1a1a1a] dark:text-[#f3efe9]">
               Education
             </h3>
-            <div className="h-[2px] flex-grow bg-slate-200 mt-2"></div>
+            <div className="h-[2px] flex-grow bg-slate-200 mt-2 dark:bg-[#3a352f]"></div>
           </div>
         </div>
 
@@ -83,19 +83,19 @@ const Education = () => {
                 className={`min-w-[250px] p-4 rounded-2xl border cursor-pointer transition ${
                   activeTab.id === edu.id
                     ? "border-[#d4a017] bg-[#d4a017]/5"
-                    : "border-slate-200 bg-white"
+                    : "border-slate-200 bg-white dark:border-white/10 dark:bg-[#1c1a17]"
                 }`}
               >
-                <p className="text-xs text-slate-400 mb-1">{edu.period}</p>
+                <p className="text-xs text-slate-400 mb-1 dark:text-[#8f867c]">{edu.period}</p>
                 <h4 className="font-bold text-sm">{edu.title}</h4>
-                <p className="text-xs text-slate-600">{edu.place}</p>
+                <p className="text-xs text-slate-600 dark:text-[#b8afa4]">{edu.place}</p>
 
                 {edu.result && (
                   <span
                     className={`inline-block mt-2 text-[11px] font-semibold px-2 py-0.5 rounded-full transition ${
                       activeTab.id === edu.id
                         ? "bg-[#d4a017]/10 text-[#d4a017] border border-[#d4a017]/20"
-                        : "bg-slate-100 text-slate-600 border border-slate-200"
+                        : "bg-slate-100 text-slate-600 border border-slate-200 dark:bg-[#26221e] dark:text-[#b8afa4] dark:border-white/10"
                     }`}
                   >
                     {edu.result}
@@ -117,18 +117,18 @@ const Education = () => {
                 className={`relative pl-8 border-l-2 transition-all duration-300 cursor-pointer group ${
                   activeTab.id === edu.id
                     ? "border-[#d4a017]"
-                    : "border-slate-200"
+                    : "border-slate-200 dark:border-white/10"
                 }`}
               >
                 <div
                   className={`absolute -left-[5.5px] top-1 w-[9px] h-[9px] rounded-full ${
                     activeTab.id === edu.id
                       ? "bg-[#d4a017] scale-125"
-                      : "bg-slate-300"
+                      : "bg-slate-300 dark:bg-[#4a443d]"
                   }`}
                 ></div>
 
-                <p className="text-sm font-semibold text-slate-400 mb-2">
+                <p className="text-sm font-semibold text-slate-400 mb-2 dark:text-[#8f867c]">
                   {edu.period}
                 </p>
 
@@ -136,16 +136,16 @@ const Education = () => {
                   className={`text-xl font-bold ${
                     activeTab.id === edu.id
                       ? "text-[#d4a017]"
-                      : "text-[#2f2a26]"
+                      : "text-[#2f2a26] dark:text-[#f3efe9]"
                   }`}
                 >
                   {edu.title}
                 </h3>
 
-                <p className="text-md text-slate-700 mt-1">{edu.place}</p>
+                <p className="text-md text-slate-700 mt-1 dark:text-[#b8afa4]">{edu.place}</p>
 
                 {edu.result && (
-                  <span className="inline-block mt-2 text-sm font-bold bg-slate-100 px-2 py-0.5 rounded">
+                  <span className="inline-block mt-2 text-sm font-bold bg-slate-100 px-2 py-0.5 rounded dark:bg-[#26221e]">
                     {edu.result}
                   </span>
                 )}
@@ -173,17 +173,17 @@ const Education = () => {
 /* Extracted component for reuse */
 const DetailsCard = ({ activeTab }) => {
   return (
-    <div className="bg-white p-6 md:p-8 rounded-3xl border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300">
+    <div className="bg-white p-6 md:p-8 rounded-3xl border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300 dark:bg-[#1c1a17] dark:border-white/10">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <h4 className="text-lg md:text-xl font-semibold text-[#2f2a26]">
+        <h4 className="text-lg md:text-xl font-semibold text-[#2f2a26] dark:text-[#f3efe9]">
           Learning Highlights
         </h4>
         <div className="h-1 w-10 bg-[#d4a017] rounded-full"></div>
       </div>
 
       {/* Description */}
-      <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-6">
+      <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-6 dark:text-[#b8afa4]">
         <span className="text-[#d4a017] text-lg">“</span>
         {activeTab.desc}
         <span className="text-[#d4a017] text-lg">”</span>
@@ -194,7 +194,7 @@ const DetailsCard = ({ activeTab }) => {
         {activeTab.highlights.map((skill, i) => (
           <span
             key={i}
-            className="px-2.5 py-1 text-[11px] md:px-3 md:py-1.5 md:text-sm font-medium text-[#2f2a26] bg-[#f8f6f2] border border-gray-200 rounded-full whitespace-nowrap hover:bg-[#d4a017]/10 hover:border-[#d4a017] transition-all duration-200 cursor-default"
+            className="px-2.5 py-1 text-[11px] md:px-3 md:py-1.5 md:text-sm font-medium text-[#2f2a26] bg-[#f8f6f2] border border-gray-200 rounded-full whitespace-nowrap hover:bg-[#d4a017]/10 hover:border-[#d4a017] transition-all duration-200 cursor-default dark:text-[#f3efe9] dark:bg-[#26221e] dark:border-white/10"
           >
             {skill}
           </span>

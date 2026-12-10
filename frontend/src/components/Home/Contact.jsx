@@ -16,7 +16,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="w-full py-24 bg-white px-6 md:px-20 lg:px-32"
+      className="w-full py-24 bg-white px-6 md:px-20 lg:px-32 dark:bg-[#0f0e0c]"
     >
       <div className="max-w-6xl mx-auto">
         {/* Header - Left Aligned for a modern feel */}
@@ -24,10 +24,10 @@ const Contact = () => {
           <h2 className="text-xs font-bold tracking-[0.2em] text-[#d4a017] uppercase mb-3">
             Contact
           </h2>
-          <h3 className="text-4xl md:text-6xl font-bold text-[#1a1a1a] tracking-tight">
+          <h3 className="text-4xl md:text-6xl font-bold text-[#1a1a1a] tracking-tight dark:text-[#f3efe9]">
             Get In Touch
           </h3>
-          <p className="text-gray-400 mt-6 max-w-lg text-lg leading-relaxed">
+          <p className="text-gray-400 mt-6 max-w-lg text-lg leading-relaxed dark:text-[#8f867c]">
             Have a project in mind or just want to connect? Feel free to reach
             out.
           </p>
@@ -46,14 +46,14 @@ const Contact = () => {
               { icon: MapPin, label: "Location", value: "Sri Lanka" },
             ].map((item, index) => (
               <div key={index} className="flex items-start gap-5 group">
-                <div className="mt-1 p-3 bg-[#fafafa] border border-gray-100 rounded-2xl group-hover:bg-[#d4a017]/5 group-hover:border-[#d4a017]/20 transition-colors duration-300">
+                <div className="mt-1 p-3 bg-[#fafafa] border border-gray-100 rounded-2xl group-hover:bg-[#d4a017]/5 group-hover:border-[#d4a017]/20 transition-colors duration-300 dark:bg-[#26221e] dark:border-white/10">
                   <item.icon size={20} className="text-[#d4a017]" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 dark:text-[#8f867c]">
                     {item.label}
                   </p>
-                  <p className="text-lg font-medium text-[#1a1a1a] break-all">
+                  <p className="text-lg font-medium text-[#1a1a1a] break-all dark:text-[#f3efe9]">
                     {item.value}
                   </p>
                 </div>
@@ -69,7 +69,7 @@ const Contact = () => {
                   <input
                     type="text"
                     placeholder="Your Name"
-                    className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors placeholder:text-gray-300 text-[#1a1a1a]"
+                    className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors placeholder:text-gray-300 text-[#1a1a1a] dark:border-white/10 dark:placeholder:text-[#5e574f] dark:text-[#f3efe9]"
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
@@ -79,7 +79,7 @@ const Contact = () => {
                   <input
                     type="email"
                     placeholder="Your Email"
-                    className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors placeholder:text-gray-300 text-[#1a1a1a]"
+                    className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors placeholder:text-gray-300 text-[#1a1a1a] dark:border-white/10 dark:placeholder:text-[#5e574f] dark:text-[#f3efe9]"
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
@@ -91,7 +91,7 @@ const Contact = () => {
                 <textarea
                   rows="4"
                   placeholder="Write your message..."
-                  className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors resize-none placeholder:text-gray-300 text-[#1a1a1a]"
+                  className="w-full bg-transparent border-b-2 border-gray-100 py-3 focus:outline-none focus:border-[#d4a017] transition-colors resize-none placeholder:text-gray-300 text-[#1a1a1a] dark:border-white/10 dark:placeholder:text-[#5e574f] dark:text-[#f3efe9]"
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
@@ -100,7 +100,7 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-3 bg-[#2f2a26] text-white  px-10 py-4 rounded-full font-semibold hover:bg-[#d4a017] transition-all duration-300 group"
+                className="inline-flex items-center justify-center gap-3 bg-[#2f2a26] text-white  px-10 py-4 rounded-full font-semibold hover:bg-[#d4a017] transition-all duration-300 group dark:bg-[#f3efe9] dark:text-[#1a1714]"
               >
                 Send Message
                 <Send

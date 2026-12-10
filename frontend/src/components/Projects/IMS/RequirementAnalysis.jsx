@@ -4,7 +4,7 @@ import Img3 from "../../../assets/Images/IMS/IMSGroup3.jpg";
 
 const RequirementAnalysis = () => {
   return (
-    <section className="bg-white py-10 px-4 md:px-10">
+    <section className="bg-white py-10 px-4 md:px-10 dark:bg-[#0f0e0c]">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-start">
         {/* LEFT - IMAGE */}
         <motion.div
@@ -32,18 +32,18 @@ const RequirementAnalysis = () => {
 
         {/* RIGHT - TEXT */}
         <div className="flex flex-col justify-center">
-          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-4 dark:text-[#f3efe9]">
             Requirement Analysis
           </h2>
 
-          <p className="text-slate-600 mb-6 text-sm md:text-base max-w-lg">
+          <p className="text-slate-600 mb-6 text-sm md:text-base max-w-lg dark:text-[#b8afa4]">
             Conducted meetings with the technical officer to understand the
             current inventory workflow, identify inefficiencies, and define
             system requirements for the proposed solution.
           </p>
 
           {/* BULLETS */}
-          <ul className="space-y-3 text-sm md:text-base text-slate-700">
+          <ul className="space-y-3 text-sm md:text-base text-slate-700 dark:text-[#b8afa4]">
             {[
               "Gathered requirements about the existing inventory management process.",
               "Observed how equipment and assets are recorded and tracked.",
