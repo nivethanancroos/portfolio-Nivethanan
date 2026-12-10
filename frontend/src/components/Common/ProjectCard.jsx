@@ -75,10 +75,10 @@ const ProjectCard = ({ image, title, desc, tech, link, github, details }) => {
           {details && (
             <Link
               to={details}
-              className="flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-full border border-[#2f2a26]/20 btn-fill dark:border-white/20"
+              className="flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-full border border-[#2f2a26]/20 btn-arrow dark:border-white/20"
             >
               View Details
-              <FiArrowRight size={14} />
+              <FiArrowRight size={14} className="btn-arrow-icon" />
             </Link>
           )}
         </div>

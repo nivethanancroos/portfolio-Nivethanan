@@ -1,61 +1,81 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
+import { CircleCheck } from "lucide-react";
 import Img3 from "../../../assets/Images/IMS/IMSGroup3.jpg";
+import ZoomableImage from "../../UI/ZoomableImage";
+
+const findings = [
+  "Gathered requirements about the existing inventory management process.",
+  "Observed how equipment and assets are recorded and tracked.",
+  "Identified issues such as data duplication and difficulty in tracking.",
+  "Discussed features like item issuing, returns, and inventory updates.",
+];
 
 const RequirementAnalysis = () => {
   return (
-    <section className="bg-white py-10 px-4 md:px-10 dark:bg-[#0f0e0c]">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-start">
-        {/* LEFT - IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="overflow-hidden rounded-xl"
-        >
-          <img
-            src={Img3}
-            alt="Requirement analysis meeting"
-            className="
-              w-full 
-              h-[280px] 
-              sm:h-[250px] 
-              md:h-[320px] 
-              lg:h-[420px] 
-              object-cover 
-              hover:scale-105 
-              transition duration-500
-            "
-          />
-        </motion.div>
-
-        {/* RIGHT - TEXT */}
-        <div className="flex flex-col justify-center">
-          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-4 dark:text-[#f3efe9]">
-            Requirement Analysis
-          </h2>
-
-          <p className="text-slate-600 mb-6 text-sm md:text-base max-w-lg dark:text-[#b8afa4]">
-            Conducted meetings with the technical officer to understand the
-            current inventory workflow, identify inefficiencies, and define
-            system requirements for the proposed solution.
+    <section className="bg-[#fcfaf8] pt-12 md:pt-16 pb-8 md:pb-10 px-4 sm:px-6 md:px-12 lg:px-24 dark:bg-[#151310]">
+      <div className="max-w-5xl mx-auto">
+        {/* Section heading for the whole process */}
+        <div className="mb-8 md:mb-10">
+          <p className="text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase text-[#d4a017]">
+            Process
           </p>
+          <h2 className="mt-2 text-2xl md:text-3xl font-bold text-[#2f2a26] dark:text-[#f3efe9]">
+            How we built it
+          </h2>
+        </div>
 
-          {/* BULLETS */}
-          <ul className="space-y-3 text-sm md:text-base text-slate-700 dark:text-[#b8afa4]">
-            {[
-              "Gathered requirements about the existing inventory management process.",
-              "Observed how equipment and assets are recorded and tracked.",
-              "Identified issues such as data duplication and difficulty in tracking.",
-              "Discussed features like item issuing, returns, and inventory updates.",
-            ].map((item, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="text-amber-500 mt-1">➤</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          {/* IMAGE */}
+          <Motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, margin: "-60px" }}
+          >
+            <ZoomableImage
+              src={Img3}
+              alt="Requirement analysis meeting with the technical officer"
+              wrapperClassName="rounded-2xl shadow-lg"
+              className="w-full aspect-[4/3] object-cover"
+            />
+          </Motion.div>
+
+          {/* TEXT */}
+          <Motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, margin: "-60px" }}
+          >
+            <span className="text-5xl font-black text-[#d4a017]/25 leading-none">
+              01
+            </span>
+            <h3 className="mt-2 text-xl md:text-2xl font-bold text-[#2f2a26] dark:text-[#f3efe9]">
+              Requirement Analysis
+            </h3>
+
+            <p className="mt-3 text-sm md:text-base leading-relaxed text-gray-600 dark:text-[#b8afa4]">
+              Conducted meetings with the technical officer to understand the
+              current inventory workflow, identify inefficiencies, and define
+              system requirements for the proposed solution.
+            </p>
+
+            <ul className="mt-5 space-y-3">
+              {findings.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm md:text-base text-gray-700 dark:text-[#b8afa4]"
+                >
+                  <CircleCheck
+                    size={20}
+                    className="mt-0.5 shrink-0 text-[#d4a017]"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Motion.div>
         </div>
       </div>
     </section>

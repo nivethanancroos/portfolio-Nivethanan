@@ -36,7 +36,7 @@ const Navbar = () => {
     }
   };
 
-  const navLinks = ["Home", "Projects", "Ventures", "Contact"];
+  const navLinks = ["Home", "Education", "Projects", "Contact"];
 
   // Close on outside click
   useEffect(() => {

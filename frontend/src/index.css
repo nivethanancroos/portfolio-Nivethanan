@@ -30,12 +30,11 @@ body {
 /* ============================================================
    BUTTON ANIMATIONS
    .btn-sweep  – solid buttons: gold sweeps in left → right, lifts with a glow
-   .btn-fill   – outline buttons: gold fills outward from the centre
+   .btn-arrow  – outline buttons: arrow slides in, button widens
    .icon-pop   – icon buttons: springy pop + tilt
    All buttons get a press-down on click.
    ============================================================ */
-.btn-sweep,
-.btn-fill {
+.btn-sweep {
   position: relative;
   isolation: isolate; /* lets ::before sit above the bg but below the text */
   overflow: hidden;
@@ -47,8 +46,7 @@ body {
     scale 0.15s ease;
 }
 
-.btn-sweep::before,
-.btn-fill::before {
+.btn-sweep::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -76,19 +74,49 @@ body {
   box-shadow: 0 12px 24px -10px rgba(212, 160, 23, 0.6);
 }
 
-/* Outline: gold grows outward from the centre */
-.btn-fill::before {
-  clip-path: circle(0% at 50% 50%);
-  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+/* Outline: arrow reveal – the button widens as its arrow icon slides in.
+   Mark the icon inside with .btn-arrow-icon */
+.btn-arrow {
+  gap: 0 !important; /* spacing comes from the icon's margin, so hidden icon takes no room */
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    scale 0.15s ease;
 }
-.btn-fill:hover::before,
-.btn-fill:focus-visible::before {
-  clip-path: circle(75% at 50% 50%);
+.btn-arrow .btn-arrow-icon {
+  flex-shrink: 0;
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn-fill:hover,
-.btn-fill:focus-visible {
-  color: #1a1714;
+.btn-arrow:hover,
+.btn-arrow:focus-visible {
   border-color: #d4a017;
+  background-color: rgba(212, 160, 23, 0.08);
+}
+/* Touch screens have no hover: keep the icon visible there */
+@media (hover: none) {
+  .btn-arrow .btn-arrow-icon {
+    max-width: 1.5rem;
+    margin-left: 0.5rem;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.btn-arrow:hover .btn-arrow-icon,
+.btn-arrow:focus-visible .btn-arrow-icon {
+  max-width: 1.5rem;
+  margin-left: 0.5rem;
+  opacity: 1;
+  translate: 0 0;
+  color: #d4a017;
 }
 
 /* Icons: springy pop + tilt */
@@ -107,10 +135,12 @@ body {
 }
 
 /* Press-down on click */
-.btn-sweep:active,
-.btn-fill:active {
+.btn-sweep:active {
   scale: 0.96;
   translate: 0 0;
+}
+.btn-arrow:active {
+  scale: 0.96;
 }
 .icon-pop:active {
   scale: 0.92;
@@ -123,11 +153,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .btn-sweep::before,
-  .btn-fill::before {
+  .btn-arrow .btn-arrow-icon {
     transition: none;
   }
   .btn-sweep,
-  .btn-fill,
+  .btn-arrow .btn-arrow-icon,
   .icon-pop {
     translate: none !important;
     scale: none !important;

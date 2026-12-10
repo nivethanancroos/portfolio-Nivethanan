@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import profile from "../../assets/Images/profile-Nive.png";
 import DotPattern from "../UI/DotPattern";
 import { useTheme } from "../../hooks/useTheme";
+import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -140,9 +141,10 @@ const Hero = () => {
                   .getElementById("projects")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-8 py-4 border-2 border-[#d4a017] text-[#2f2a26] rounded-full text-sm font-bold btn-fill dark:text-[#f3efe9]"
+              className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 border-2 border-[#d4a017] text-[#2f2a26] rounded-full text-sm font-bold btn-arrow dark:text-[#f3efe9]"
             >
               Projects
+              <ArrowRight size={16} className="btn-arrow-icon" />
             </button>
           </div>
         </div>
