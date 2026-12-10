@@ -1,5 +1,188 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: `dark:` utilities apply when <html> has the `dark` class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: #ffffff;
+  color: #2f2a26;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0f0e0c;
+  color: #f3efe9;
+}
+
+/* Tech tags on project detail pages (defined in <style> blocks in *Content.jsx) */
+.dark .tag {
+  background: #26221e !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #d6cfc6 !important;
+}
+
+/* ============================================================
+   BUTTON ANIMATIONS
+   .btn-sweep  – solid buttons: gold sweeps in left → right, lifts with a glow
+   .btn-arrow  – outline buttons: arrow slides in, button widens
+   .icon-pop   – icon buttons: springy pop + tilt
+   All buttons get a press-down on click.
+   ============================================================ */
+.btn-sweep {
+  position: relative;
+  isolation: isolate; /* lets ::before sit above the bg but below the text */
+  overflow: hidden;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.15s ease;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #d4a017;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Solid: sweep in from the left, sweep out to the right */
+.btn-sweep::before {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn-sweep:hover,
+.btn-sweep:focus-visible {
+  color: #1a1714;
+  translate: 0 -2px;
+  box-shadow: 0 12px 24px -10px rgba(212, 160, 23, 0.6);
+}
+
+/* Outline: arrow reveal – the button widens as its arrow icon slides in.
+   Mark the icon inside with .btn-arrow-icon */
+.btn-arrow {
+  gap: 0 !important; /* spacing comes from the icon's margin, so hidden icon takes no room */
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    scale 0.15s ease;
+}
+.btn-arrow .btn-arrow-icon {
+  flex-shrink: 0;
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-arrow:hover,
+.btn-arrow:focus-visible {
+  border-color: #d4a017;
+  background-color: rgba(212, 160, 23, 0.08);
+}
+/* Touch screens have no hover: keep the icon visible there */
+@media (hover: none) {
+  .btn-arrow .btn-arrow-icon {
+    max-width: 1.5rem;
+    margin-left: 0.5rem;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.btn-arrow:hover .btn-arrow-icon,
+.btn-arrow:focus-visible .btn-arrow-icon {
+  max-width: 1.5rem;
+  margin-left: 0.5rem;
+  opacity: 1;
+  translate: 0 0;
+  color: #d4a017;
+}
+
+/* Icons: springy pop + tilt */
+.icon-pop {
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.icon-pop:hover,
+.icon-pop:focus-visible {
+  scale: 1.15;
+  rotate: 8deg;
+}
+
+/* Press-down on click */
+.btn-sweep:active {
+  scale: 0.96;
+  translate: 0 0;
+}
+.btn-arrow:active {
+  scale: 0.96;
+}
+.icon-pop:active {
+  scale: 0.92;
+}
+@layer base {
+  button:not(:disabled):active {
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sweep::before,
+  .btn-arrow .btn-arrow-icon {
+    transition: none;
+  }
+  .btn-sweep,
+  .btn-arrow .btn-arrow-icon,
+  .icon-pop {
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+}
+
+/* Logo marquee (Tech & Tools strip) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
 /* Hide scrollbar for all browsers */
 .scrollbar-hide {
   -ms-overflow-style: none; /* IE & Edge */

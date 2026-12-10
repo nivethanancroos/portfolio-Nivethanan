@@ -166,18 +166,18 @@ const businesses = [
 
 const Business = () => {
   return (
-    <section id="ventures" className="py-16 px-6 md:px-16 bg-[#FBFBFD]">
+    <section id="ventures" className="py-16 px-6 md:px-16 bg-[#FBFBFD] dark:bg-[#151310]">
       {/* Header */}
       <div className="max-w-6xl mx-auto text-center mb-10">
         <span className="inline-block text-[11px] font-black tracking-[0.2em] uppercase text-[#d4a017] bg-[#d4a017]/10 px-4 py-2 rounded-full">
           Independent Work
         </span>
 
-        <h2 className="mt-4 text-3xl md:text-4xl font-black tracking-tight text-[#1a1a1a]">
+        <h2 className="mt-4 text-3xl md:text-4xl font-black tracking-tight text-[#1a1a1a] dark:text-[#f3efe9]">
           Independent <span className="text-[#d4a017]">Ventures</span>
         </h2>
 
-        <p className="max-w-2xl mx-auto mt-4 text-gray-500 leading-7">
+        <p className="max-w-2xl mx-auto mt-4 text-gray-500 leading-7 dark:text-[#8f867c]">
           Alongside my academic and professional journey, I've built and managed
           independent ventures where I designed user experiences, developed
           websites, created brand identities, and delivered digital solutions
@@ -192,7 +192,7 @@ const Business = () => {
         {businesses.map((item) => (
           <div
             key={item.id}
-            className="group overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500"
+            className="group overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 dark:bg-[#1c1a17] dark:border-white/10"
           >
             {/* Image */}
             <div className="relative aspect-square overflow-hidden">
@@ -206,7 +206,7 @@ const Business = () => {
 
             {/* Content */}
             <div className="p-6">
-              <h3 className="text-xl font-bold text-[#1a1a1a] transition group-hover:text-[#d4a017]">
+              <h3 className="text-xl font-bold text-[#1a1a1a] transition group-hover:text-[#d4a017] dark:text-[#f3efe9]">
                 {item.name}
               </h3>
 
@@ -214,7 +214,7 @@ const Business = () => {
                 {item.role}
               </p>
 
-              <p className="mt-4 text-gray-600 leading-6 text-[15px]">
+              <p className="mt-4 text-gray-600 leading-6 text-[15px] dark:text-[#b8afa4]">
                 {item.desc}
               </p>
 
@@ -223,7 +223,7 @@ const Business = () => {
                 {item.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[11px] font-medium"
+                    className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[11px] font-medium dark:bg-[#26221e] dark:text-[#b8afa4]"
                   >
                     {tech}
                   </span>
@@ -231,13 +231,13 @@ const Business = () => {
               </div>
 
               {/* Social Links */}
-              <div className="flex items-center justify-between mt-6 pt-5 border-t border-gray-100">
+              <div className="flex items-center justify-between mt-6 pt-5 border-t border-gray-100 dark:border-white/10">
                 <div className="flex gap-3">
                   <a
                     href={item.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-gray-500 hover:bg-[#d4a017] hover:text-white transition"
+                    className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-gray-500 hover:bg-[#d4a017] hover:text-white transition dark:bg-[#26221e] dark:text-[#8f867c]"
                   >
                     <FaInstagram size={18} />
                   </a>
@@ -246,7 +246,7 @@ const Business = () => {
                     href={item.facebook}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-gray-500 hover:bg-[#d4a017] hover:text-white transition"
+                    className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-gray-500 hover:bg-[#d4a017] hover:text-white transition dark:bg-[#26221e] dark:text-[#8f867c]"
                   >
                     <FaFacebook size={18} />
                   </a>
