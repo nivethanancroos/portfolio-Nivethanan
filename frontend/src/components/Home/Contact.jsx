@@ -100,7 +100,7 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-3 bg-[#2f2a26] text-white  px-10 py-4 rounded-full font-semibold hover:bg-[#d4a017] transition-all duration-300 group dark:bg-[#f3efe9] dark:text-[#1a1714]"
+                className="inline-flex items-center justify-center gap-3 bg-[#2f2a26] text-white  px-10 py-4 rounded-full font-semibold btn-sweep group dark:bg-[#f3efe9] dark:text-[#1a1714]"
               >
                 Send Message
                 <Send

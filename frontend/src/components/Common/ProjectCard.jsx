@@ -63,7 +63,7 @@ const ProjectCard = ({ image, title, desc, tech, link, github, details }) => {
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-[#2f2a26] text-white hover:bg-[#d4a017] hover:text-[#2f2a26] transition dark:bg-[#f3efe9] dark:text-[#1a1714]"
+                className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-[#2f2a26] text-white btn-sweep dark:bg-[#f3efe9] dark:text-[#1a1714]"
               >
                 Live Demo
                 <FiExternalLink size={14} />
@@ -75,7 +75,7 @@ const ProjectCard = ({ image, title, desc, tech, link, github, details }) => {
           {details && (
             <Link
               to={details}
-              className="flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-full border border-[#2f2a26]/20 hover:border-[#d4a017] hover:text-[#d4a017] transition dark:border-white/20"
+              className="flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-full border border-[#2f2a26]/20 btn-fill dark:border-white/20"
             >
               View Details
               <FiArrowRight size={14} />

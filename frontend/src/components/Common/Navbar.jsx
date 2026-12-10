@@ -3,10 +3,12 @@ import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FiDownload } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState(null);
   const [showNav, setShowNav] = useState(true);
   const menuRef = useRef(null);
   const lastScrollY = useRef(0);
@@ -121,12 +123,16 @@ const Navbar = () => {
           backdrop-blur-2xl bg-white/40 border border-white/40
           rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.04)]
           dark:bg-[#1c1a17]/60 dark:border-white/10 ${motion} ${slideLeft}`}
+          onMouseLeave={() => setHoveredLink(null)}
+          onBlur={() => setHoveredLink(null)}
         >
           {navLinks.map((link, index) => (
             <button
               key={index}
               onClick={() => handleNavClick(link.toLowerCase())}
-              className="relative px-4 py-2 text-[13px] font-medium tracking-wide uppercase text-[#2f2a26]/70 
+              onMouseEnter={() => setHoveredLink(index)}
+              onFocus={() => setHoveredLink(index)}
+              className="relative px-4 py-2 text-[13px] font-medium tracking-wide uppercase text-[#2f2a26]/70
               transition-all duration-300 ease-in-out rounded-full group hover:text-[#2f2a26]
               dark:text-[#f3efe9]/70 dark:hover:text-[#f3efe9]"
             >
@@ -134,11 +140,16 @@ const Navbar = () => {
                 {link}
               </span>
 
-              <span
-                className="absolute inset-0 z-0 bg-white/60 rounded-full scale-90 opacity-0 
-              transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 shadow-sm
-              dark:bg-white/10"
-              ></span>
+              {/* One shared highlight that glides between links */}
+              {hoveredLink === index && (
+                <Motion.span
+                  layoutId="nav-hover-pill"
+                  className="absolute inset-0 z-0 bg-white/70 rounded-full shadow-sm dark:bg-white/10"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
 
               <span
                 className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#d4a017] 
@@ -157,7 +168,7 @@ const Navbar = () => {
               href="https://www.linkedin.com/in/nivethanan-croos/"
               target="_blank"
               rel="noreferrer"
-              className="text-lg text-[#2f2a26] hover:scale-110 hover:text-[#d4a017] transition dark:text-[#f3efe9]"
+              className="text-lg text-[#2f2a26] icon-pop hover:text-[#d4a017] dark:text-[#f3efe9]"
             >
               <FaLinkedin size={22} />
             </a>
@@ -165,7 +176,7 @@ const Navbar = () => {
               href="https://github.com/nivethanancroos"
               target="_blank"
               rel="noreferrer"
-              className="text-lg text-[#2f2a26] hover:scale-110 hover:text-[#d4a017] transition dark:text-[#f3efe9]"
+              className="text-lg text-[#2f2a26] icon-pop hover:text-[#d4a017] dark:text-[#f3efe9]"
             >
               <FaGithub size={22} />
             </a>
@@ -175,7 +186,7 @@ const Navbar = () => {
             href="https://drive.google.com/uc?export=download&id=1sMNJCtYoBbgJepTs8R8DJJSJytaBi6Ld"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-[#2f2a26] text-white text-xs lg:text-sm px-5 py-2.5 rounded-full hover:bg-[#d4a017] transition-all duration-300 shadow-md font-bold whitespace-nowrap dark:bg-[#f3efe9] dark:text-[#1a1714]"
+            className="flex items-center gap-2 bg-[#2f2a26] text-white text-xs lg:text-sm px-5 py-2.5 rounded-full btn-sweep shadow-md font-bold whitespace-nowrap dark:bg-[#f3efe9] dark:text-[#1a1714]"
           >
             <FiDownload className="text-base" />
             Download CV

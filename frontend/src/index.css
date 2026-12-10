@@ -27,6 +27,114 @@ body {
   color: #d6cfc6 !important;
 }
 
+/* ============================================================
+   BUTTON ANIMATIONS
+   .btn-sweep  – solid buttons: gold sweeps in left → right, lifts with a glow
+   .btn-fill   – outline buttons: gold fills outward from the centre
+   .icon-pop   – icon buttons: springy pop + tilt
+   All buttons get a press-down on click.
+   ============================================================ */
+.btn-sweep,
+.btn-fill {
+  position: relative;
+  isolation: isolate; /* lets ::before sit above the bg but below the text */
+  overflow: hidden;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.15s ease;
+}
+
+.btn-sweep::before,
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #d4a017;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Solid: sweep in from the left, sweep out to the right */
+.btn-sweep::before {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn-sweep:hover,
+.btn-sweep:focus-visible {
+  color: #1a1714;
+  translate: 0 -2px;
+  box-shadow: 0 12px 24px -10px rgba(212, 160, 23, 0.6);
+}
+
+/* Outline: gold grows outward from the centre */
+.btn-fill::before {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before {
+  clip-path: circle(75% at 50% 50%);
+}
+.btn-fill:hover,
+.btn-fill:focus-visible {
+  color: #1a1714;
+  border-color: #d4a017;
+}
+
+/* Icons: springy pop + tilt */
+.icon-pop {
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.icon-pop:hover,
+.icon-pop:focus-visible {
+  scale: 1.15;
+  rotate: 8deg;
+}
+
+/* Press-down on click */
+.btn-sweep:active,
+.btn-fill:active {
+  scale: 0.96;
+  translate: 0 0;
+}
+.icon-pop:active {
+  scale: 0.92;
+}
+@layer base {
+  button:not(:disabled):active {
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sweep::before,
+  .btn-fill::before {
+    transition: none;
+  }
+  .btn-sweep,
+  .btn-fill,
+  .icon-pop {
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+}
+
 /* Hide scrollbar for all browsers */
 .scrollbar-hide {
   -ms-overflow-style: none; /* IE & Edge */

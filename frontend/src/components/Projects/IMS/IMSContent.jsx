@@ -107,7 +107,7 @@ const IMSContent = () => {
             href="https://inventrax.sytes.net/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-amber-500 transition w-full sm:w-auto dark:bg-[#f3efe9] dark:text-[#1a1714]"
+            className="flex items-center justify-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold btn-sweep w-full sm:w-auto dark:bg-[#f3efe9] dark:text-[#1a1714]"
           >
             Live Demo <ExternalLink size={18} />
           </a>
@@ -116,7 +116,7 @@ const IMSContent = () => {
             href="https://github.com/karenthiran/Inventory-Management-System.git"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 border border-slate-300 px-5 py-3 rounded-xl font-semibold hover:border-amber-500 hover:text-amber-600 transition w-full sm:w-auto dark:border-white/20"
+            className="flex items-center justify-center gap-2 border border-slate-300 px-5 py-3 rounded-xl font-semibold btn-fill w-full sm:w-auto dark:border-white/20"
           >
             GitHub <ExternalLink size={18} />
           </a>

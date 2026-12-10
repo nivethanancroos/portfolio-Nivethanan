@@ -70,7 +70,7 @@ const Footer = () => {
                 href="https://linkedin.com/in/your-linkedin"
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-[#d4a017] hover:border-[#d4a017] hover:text-black hover:scale-110 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-[#d4a017] hover:border-[#d4a017] hover:text-black icon-pop"
               >
                 <FaLinkedin size={20} />
               </a>
@@ -79,7 +79,7 @@ const Footer = () => {
                 href="https://github.com/your-github"
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-[#d4a017] hover:border-[#d4a017] hover:text-black hover:scale-110 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-[#d4a017] hover:border-[#d4a017] hover:text-black icon-pop"
               >
                 <FaGithub size={20} />
               </a>

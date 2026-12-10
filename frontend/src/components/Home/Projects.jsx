@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion as Motion } from "framer-motion";
 import ProjectCard from "../Common/ProjectCard";
 import LookupImage from "../../assets/Images/lookup-portfolio2.jpg";
 import IMS from "../../assets/Images/IMS.png";
@@ -231,13 +232,21 @@ const Projects = () => {
                 <button
                   key={cat}
                   onClick={() => setFilter(cat)}
-                  className={`whitespace-nowrap px-4 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm font-medium rounded-full transition-all duration-300 ${
+                  className={`relative whitespace-nowrap px-4 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm font-medium rounded-full transition-colors duration-300 ${
                     filter === cat
-                      ? "bg-[#d4a017] text-white shadow-sm"
+                      ? "text-[#1a1714]"
                       : "text-gray-600 hover:text-[#2f2a26] hover:bg-white dark:text-[#b8afa4] dark:hover:text-[#f3efe9] dark:hover:bg-[#1c1a17]"
                   }`}
                 >
-                  {cat}
+                  {/* Active gold pill slides between tabs */}
+                  {filter === cat && (
+                    <Motion.span
+                      layoutId="project-filter-pill"
+                      className="absolute inset-0 z-0 rounded-full bg-[#d4a017] shadow-sm"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
                 </button>
               ))}
             </div>

@@ -129,7 +129,7 @@ const Hero = () => {
                   .getElementById("experience")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-8 py-4 bg-[#2f2a26] text-white rounded-full text-sm font-bold shadow-lg hover:bg-[#d4a017] hover:text-[#2f2a26] transition-all duration-300 dark:bg-[#f3efe9] dark:text-[#1a1714]"
+              className="w-full sm:w-auto px-8 py-4 bg-[#2f2a26] text-white rounded-full text-sm font-bold shadow-lg btn-sweep dark:bg-[#f3efe9] dark:text-[#1a1714]"
             >
               View Experience
             </button>
@@ -140,7 +140,7 @@ const Hero = () => {
                   .getElementById("projects")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-8 py-4 border-2 border-[#d4a017] text-[#2f2a26] rounded-full text-sm font-bold hover:bg-[#d4a017] hover:text-white transition-all duration-300 dark:text-[#f3efe9]"
+              className="w-full sm:w-auto px-8 py-4 border-2 border-[#d4a017] text-[#2f2a26] rounded-full text-sm font-bold btn-fill dark:text-[#f3efe9]"
             >
               Projects
             </button>
