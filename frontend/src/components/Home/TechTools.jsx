@@ -1,4 +1,5 @@
 import React from "react";
+import SectionHeader from "../Common/SectionHeader";
 import { motion as Motion } from "framer-motion";
 import {
   Cloud,
@@ -146,19 +147,12 @@ const TechTools = () => {
     >
       <div className="max-w-6xl mx-auto px-4 md:px-6">
         {/* Header — same pattern as the other sections */}
-        <div className="text-center">
-          <p className="text-[10px] md:text-sm font-bold tracking-[0.18em] uppercase text-[#d4a017]">
-            My Toolkit
-          </p>
-          <h2 className="text-xl md:text-4xl font-bold text-[#2f2a26] mt-2 dark:text-[#f3efe9]">
-            Tech &amp; Tools
-          </h2>
-          <div className="w-16 md:w-24 h-[2px] bg-gray-200 mx-auto mt-3 md:mt-5 dark:bg-[#3a352f]"></div>
-          <p className="text-[#2f2a26]/60 mt-4 text-sm max-w-xl mx-auto dark:text-[#f3efe9]/60">
-            Technologies and tools I use to design, build, and ship modern
-            applications.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="My Toolkit"
+          title="Tech & Tools"
+          description="Technologies and tools I use to design, build, and ship modern applications."
+          className=""
+        />
 
         <LogoStrip />
 
