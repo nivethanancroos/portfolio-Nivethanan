@@ -99,14 +99,16 @@ const Education = () => {
     >
       <div className="max-w-7xl mx-auto">
         {/* HEADER */}
-        <div className="text-center mb-8 md:mb-14">
-          <p className="text-[10px] md:text-sm font-bold tracking-[0.18em] uppercase text-[#d4a017]">
+        <div className="mb-10 md:mb-16">
+          <p className="text-xs md:text-sm font-bold tracking-widest text-[#d4a017] uppercase mb-2">
             Academic Background
           </p>
-          <h2 className="text-xl md:text-4xl font-bold text-[#2f2a26] mt-2 dark:text-[#f3efe9]">
-            Education
-          </h2>
-          <div className="w-16 md:w-24 h-[2px] bg-gray-200 mx-auto mt-3 md:mt-5 dark:bg-[#3a352f]"></div>
+          <div className="flex items-center gap-4">
+            <h2 className="text-2xl md:text-4xl font-extrabold text-[#1a1a1a] dark:text-[#f3efe9]">
+              Education
+            </h2>
+            <div className="h-0.5 grow bg-slate-200 mt-2 dark:bg-[#3a352f]"></div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 lg:gap-24">
