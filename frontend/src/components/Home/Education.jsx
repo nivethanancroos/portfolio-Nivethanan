@@ -1,6 +1,5 @@
 import React, { useRef, useState } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
-import SectionHeader from "../Common/SectionHeader";
 
 const educationData = [
   {
@@ -99,7 +98,16 @@ const Education = () => {
       className="bg-[#f9fafb] py-10 md:py-20 px-4 sm:px-6 md:px-12 lg:px-20 dark:bg-[#151310]"
     >
       <div className="max-w-7xl mx-auto">
-        <SectionHeader eyebrow="Academic Background" title="Education" />
+        {/* HEADER */}
+        <div className="text-center mb-8 md:mb-14">
+          <p className="text-[10px] md:text-sm font-bold tracking-[0.18em] uppercase text-[#d4a017]">
+            Academic Background
+          </p>
+          <h2 className="text-xl md:text-4xl font-bold text-[#2f2a26] mt-2 dark:text-[#f3efe9]">
+            Education
+          </h2>
+          <div className="w-16 md:w-24 h-[2px] bg-gray-200 mx-auto mt-3 md:mt-5 dark:bg-[#3a352f]"></div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 lg:gap-24">
           {/* ---------- SELECTOR ---------- */}
