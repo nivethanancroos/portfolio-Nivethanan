@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion as Motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import ProjectCard from "../Common/ProjectCard";
 import LookupImage from "../../assets/Images/lookup-portfolio2.jpg";
 import IMS from "../../assets/Images/IMS.png";
@@ -253,22 +253,27 @@ const Projects = () => {
           </div>
         </div>
 
-        {/* Projects Grid with Animation Key */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="animate-in fade-in zoom-in duration-500 group relative"
-            >
-              <div className="transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
-                <ProjectCard
-                  {...project}
-                  className="h-full border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-sm dark:border-white/10 dark:bg-[#1c1a17]"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Projects Grid: cards fade/scale in and the grid reflows smoothly on filter change */}
+        <Motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <Motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full"
+              >
+                <ProjectCard {...project} />
+              </Motion.div>
+            ))}
+          </AnimatePresence>
+        </Motion.div>
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (

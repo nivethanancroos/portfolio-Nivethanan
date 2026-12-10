@@ -1,10 +1,46 @@
 import React, { useState, useEffect, useRef } from "react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { HiMenu, HiX } from "react-icons/hi";
 import { FiDownload } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion as Motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
+import {
+  ChevronRight,
+  FolderKanban,
+  GraduationCap,
+  House,
+  Mail,
+} from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+
+const navLinks = [
+  { label: "Home", id: "home", icon: House },
+  { label: "Education", id: "education", icon: GraduationCap },
+  { label: "Projects", id: "projects", icon: FolderKanban },
+  { label: "Contact", id: "contact", icon: Mail },
+];
+
+// Mobile menu animation: panel drops in, then items cascade
+const panelVariants = {
+  closed: { opacity: 0, y: -12, scale: 0.97 },
+  open: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 380,
+      damping: 30,
+      when: "beforeChildren",
+      staggerChildren: 0.05,
+    },
+  },
+  exit: { opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } },
+};
+
+const itemVariants = {
+  closed: { opacity: 0, x: -12 },
+  open: { opacity: 1, x: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } },
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,7 +72,27 @@ const Navbar = () => {
     }
   };
 
-  const navLinks = ["Home", "Education", "Projects", "Contact"];
+  // Which section is on screen (home page), so the menu can highlight it
+  const [visibleSection, setVisibleSection] = useState("home");
+  const isHomePage = location.pathname === "/";
+  const activeSection = isHomePage ? visibleSection : "projects";
+
+  useEffect(() => {
+    if (!isHomePage) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setVisibleSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }, // the section crossing the middle of the screen
+    );
+    navLinks.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [isHomePage]);
 
   // Close on outside click
   useEffect(() => {
@@ -60,7 +116,7 @@ const Navbar = () => {
 
   // Prevent background scroll when menu open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "auto";
+    document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
 
   // Hide navbar on scroll down, show on scroll up (all screen sizes)
@@ -128,16 +184,21 @@ const Navbar = () => {
         >
           {navLinks.map((link, index) => (
             <button
-              key={index}
-              onClick={() => handleNavClick(link.toLowerCase())}
+              key={link.id}
+              onClick={() => handleNavClick(link.id)}
               onMouseEnter={() => setHoveredLink(index)}
               onFocus={() => setHoveredLink(index)}
-              className="relative px-4 py-2 text-[13px] font-medium tracking-wide uppercase text-[#2f2a26]/70
-              transition-all duration-300 ease-in-out rounded-full group hover:text-[#2f2a26]
-              dark:text-[#f3efe9]/70 dark:hover:text-[#f3efe9]"
+              aria-current={activeSection === link.id ? "true" : undefined}
+              className={`relative px-4 py-2 text-[13px] font-medium tracking-wide uppercase
+              transition-all duration-300 ease-in-out rounded-full group hover:text-[#2f2a26] dark:hover:text-[#f3efe9]
+              ${
+                activeSection === link.id
+                  ? "text-[#2f2a26] dark:text-[#f3efe9]"
+                  : "text-[#2f2a26]/70 dark:text-[#f3efe9]/70"
+              }`}
             >
               <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
-                {link}
+                {link.label}
               </span>
 
               {/* One shared highlight that glides between links */}
@@ -151,9 +212,13 @@ const Navbar = () => {
                 />
               )}
 
+              {/* gold dot: always on for the current section, on hover for others */}
               <span
-                className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#d4a017] 
-              rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:bottom-1"
+                className={`absolute left-1/2 -translate-x-1/2 w-1 h-1 bg-[#d4a017] rounded-full transition-all duration-300 ${
+                  activeSection === link.id
+                    ? "opacity-100 bottom-1"
+                    : "opacity-0 -bottom-0.5 group-hover:opacity-100 group-hover:bottom-1"
+                }`}
               ></span>
             </button>
           ))}
@@ -198,77 +263,149 @@ const Navbar = () => {
         {/* MOBILE MENU BUTTON */}
         <div className={`md:hidden flex items-center gap-1 ${motion} ${slideRight}`}>
           <ThemeToggle />
+          {/* Animated hamburger: three lines morph into an X */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-xl text-[#2f2a26] p-2 hover:text-[#d4a017] transition-colors dark:text-[#f3efe9]"
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 ${
+              isOpen
+                ? "bg-[#2f2a26] text-white dark:bg-[#f3efe9] dark:text-[#1a1714]"
+                : "text-[#2f2a26] hover:text-[#d4a017] dark:text-[#f3efe9]"
+            }`}
           >
-            {isOpen ? <HiX /> : <HiMenu />}
+            <span className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-1.5 h-0.5 rounded-full bg-current transition-all duration-300 ${
+                  isOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
           </button>
         </div>
       </nav>
 
-      {/* MOBILE DROPDOWN */}
-      <div
-        className={`absolute top-16 left-1/2 -translate-x-1/2 w-[92%] max-w-xs bg-white/95 backdrop-blur-2xl border border-[#d4a017]/30 rounded-2xl shadow-2xl py-6 px-5 flex flex-col items-center gap-5 md:hidden transition-all duration-300 origin-top ${
-          isOpen
-            ? "opacity-100 scale-100"
-            : "opacity-0 scale-95 pointer-events-none"
-        } dark:bg-[#1c1a17]/95`}
-      >
-        <h1 className="text-xl font-bold text-[#2f2a26] dark:text-[#f3efe9]">
-          Nive<span className="text-[#d4a017]">.</span>
-        </h1>
+      {/* MOBILE MENU */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Backdrop: dims + blurs the page, tap to close */}
+            <Motion.div
+              key="menu-backdrop"
+              className="fixed inset-0 -z-10 bg-black/30 backdrop-blur-sm md:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setIsOpen(false)}
+              aria-hidden="true"
+            />
 
-        <div className="h-px w-10 bg-[#d4a017]/40"></div>
-
-        {/* ✅ FIXED MOBILE NAV */}
-        <div className="flex flex-col items-center gap-4 w-full">
-          {navLinks.map((link, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                handleNavClick(link.toLowerCase());
-                setIsOpen(false);
-              }}
-              className="text-[#2f2a26] font-bold text-lg hover:text-[#d4a017] transition-colors dark:text-[#f3efe9]"
+            <Motion.nav
+              key="menu-panel"
+              id="mobile-menu"
+              aria-label="Mobile navigation"
+              variants={panelVariants}
+              initial="closed"
+              animate="open"
+              exit="exit"
+              className="absolute top-[4.25rem] left-1/2 -translate-x-1/2 w-[92%] origin-top rounded-3xl border border-[#d4a017]/20 bg-white/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden dark:border-white/10 dark:bg-[#1c1a17]/95"
             >
-              {link}
-            </button>
-          ))}
-        </div>
+              <ul className="flex flex-col gap-1">
+                {navLinks.map(({ label, id, icon: Icon }) => {
+                  const isActive = activeSection === id;
+                  return (
+                    <Motion.li key={id} variants={itemVariants}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleNavClick(id);
+                          setIsOpen(false);
+                        }}
+                        aria-current={isActive ? "true" : undefined}
+                        className={`group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors duration-200 ${
+                          isActive
+                            ? "bg-[#d4a017]/10"
+                            : "hover:bg-[#2f2a26]/5 active:bg-[#2f2a26]/5 dark:hover:bg-white/5 dark:active:bg-white/5"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
+                            isActive
+                              ? "bg-[#d4a017] text-[#1a1714]"
+                              : "bg-[#f3f1eb] text-[#2f2a26] dark:bg-[#26221e] dark:text-[#f3efe9]"
+                          }`}
+                        >
+                          <Icon size={18} />
+                        </span>
 
-        <div className="h-px w-full bg-[#2f2a26]/10 dark:bg-white/10"></div>
+                        <span className="flex-1 text-base font-semibold text-[#2f2a26] dark:text-[#f3efe9]">
+                          {label}
+                        </span>
 
-        {/* ✅ FIXED SOCIAL LINKS */}
-        <div className="flex items-center gap-6">
-          <a
-            href="https://www.linkedin.com/in/nivethanan-croos/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xl hover:text-[#d4a017]"
-          >
-            <FaLinkedin />
-          </a>
-          <a
-            href="https://github.com/nivethanancroos"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xl hover:text-[#d4a017]"
-          >
-            <FaGithub />
-          </a>
-        </div>
+                        <ChevronRight
+                          size={18}
+                          className={`transition-transform duration-200 group-hover:translate-x-0.5 ${
+                            isActive
+                              ? "text-[#d4a017]"
+                              : "text-[#2f2a26]/30 dark:text-[#f3efe9]/30"
+                          }`}
+                        />
+                      </button>
+                    </Motion.li>
+                  );
+                })}
+              </ul>
 
-        <a
-          href="https://drive.google.com/uc?export=download&id=1sMNJCtYoBbgJepTs8R8DJJSJytaBi6Ld"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex justify-center items-center gap-2 bg-[#d4a017] text-[#2f2a26] py-3 rounded-xl text-sm font-bold shadow-md active:scale-95"
-        >
-          <FiDownload />
-          Download CV
-        </a>
-      </div>
+              {/* Bottom row: socials + CV */}
+              <Motion.div
+                variants={itemVariants}
+                className="mt-3 flex items-center gap-2 border-t border-[#2f2a26]/10 pt-3 dark:border-white/10"
+              >
+                <a
+                  href="https://www.linkedin.com/in/nivethanan-croos/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3f1eb] text-[#2f2a26] icon-pop hover:text-[#d4a017] dark:bg-[#26221e] dark:text-[#f3efe9]"
+                >
+                  <FaLinkedin size={20} />
+                </a>
+                <a
+                  href="https://github.com/nivethanancroos"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3f1eb] text-[#2f2a26] icon-pop hover:text-[#d4a017] dark:bg-[#26221e] dark:text-[#f3efe9]"
+                >
+                  <FaGithub size={20} />
+                </a>
+                <a
+                  href="https://drive.google.com/uc?export=download&id=1sMNJCtYoBbgJepTs8R8DJJSJytaBi6Ld"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4a017] text-sm font-bold text-[#1a1714] shadow-md transition-transform active:scale-95"
+                >
+                  <FiDownload />
+                  Download CV
+                </a>
+              </Motion.div>
+            </Motion.nav>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
